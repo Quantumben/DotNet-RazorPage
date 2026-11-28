@@ -1,10 +1,16 @@
 ﻿@page
 @model IndexModel
+
 @{
     ViewData["Title"] = "Home page";
+    string name = "QuantumBen";
+    int age = 21;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<h1>My First Razor Page</h1>
+
+<p>@Model.Message</p>
+
+<h1>Hello, @name</h1>
+
+<p>Age: @age</p>

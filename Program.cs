@@ -1,7 +1,16 @@
+using RazorLearning.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+
+
+//  Lifetime	Meaning	Common use
+// Transient --	New instance each time resolved	-- Lightweight services
+// Scoped --	One instance per HTTP request ---	Database contexts
+// Singleton --	One instance for the application --	Shared thread-safe services
+builder.Services.AddScoped<IMessageService, MessageService>();
 
 var app = builder.Build();
 

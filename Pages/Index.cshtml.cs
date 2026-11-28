@@ -1,13 +1,23 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using RazorLearning.Services;
 
 namespace RazorLearning.Pages;
 
 public class IndexModel : PageModel
 {
-    public string Message { get; private set; } = string.Empty;
+    private readonly IMessageService _messageService;
+
+    public string Message { get; private set; } = "";
+
+    public IndexModel(IMessageService messageService)
+    {
+        _messageService = messageService;
+    }
+
     public void OnGet()
     {
-        Message = "Welcome to ASP.NET Core!";
+        Message = _messageService.GetMessage();
     }
+
 }

@@ -43,3 +43,19 @@ else
 {
     <p>Number: @i</p>
 }
+
+@{
+    var fruits = new List<string>
+    {
+        "Mango",
+        "Orange",
+        "Apple"
+    };
+}
+
+<ul>
+    @foreach (var fruit in fruits)
+    {
+        <li>@fruit</li>
+    }
+</ul>

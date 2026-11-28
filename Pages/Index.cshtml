@@ -10,6 +10,8 @@
     int secondNumber = 20;
 
     int result = firstNumber + secondNumber;
+
+    int score = 75;
 }
 
 <h1>My First Razor Page</h1>
@@ -27,3 +29,12 @@
 <p>Year: @DateTime.Now.Year</p>
 
 <p>Uppercase: @("hello".ToUpper())</p>
+
+@if (score >= 50)
+{
+    <p>You passed!</p>
+}
+else
+{
+    <p>You failed.</p>
+}
